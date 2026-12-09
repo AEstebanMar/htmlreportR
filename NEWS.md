@@ -53,3 +53,7 @@
 * New: barplot method has horizontal graph orientation by default (it has changed in CanvasXpress)
 * New: auxiliary functions passed to static plots and table method now admit arguments, controlled by func\_args argument
 
+# htmlreportR 2.0.5
+
+* New: created defactor\_df function, converts a factor data frame to a data frame of plain values.
+
