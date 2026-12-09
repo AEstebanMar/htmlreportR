@@ -21,7 +21,7 @@ R lists by default.}
 toJSON).}
 }
 \description{
-is a wrapper for 'jsonlite''s write_json that follows the JSON format
+A wrapper for 'jsonlite''s write_json that follows the JSON format
 }
 \details{
 'jsonlite' is the most commonly used R library to manipulate json objects.
