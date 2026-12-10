@@ -339,7 +339,7 @@ make_top_n_expression_table <- function(count_data, n = 5) { # Receives samples 
 #' defactor_df(example)
 #' @export
 
-defactor_df <- function(data_frame, aux_func = as.numeric) {
+defactor_df <- function(data_frame, aux_func = as.character) {
     row_names <- rownames(data_frame) # instead of level codes
     res <- lapply(data_frame, .factor_to_values, aux_func = aux_func)
     res <- data.frame(res, row.names = row_names)

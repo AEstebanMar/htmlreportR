@@ -4,7 +4,7 @@
 \alias{defactor_df}
 \title{defactor_df}
 \usage{
-defactor_df(data_frame, aux_func = as.numeric)
+defactor_df(data_frame, aux_func = as.character)
 }
 \arguments{
 \item{data_frame}{Factor data frame to convert.}
