@@ -351,3 +351,52 @@ defactor_df <- function(data_frame, aux_func = as.character) {
     values <- aux_func(levels(factor))[factor]
     return(values)
 }
+
+
+#' factor_to_dict
+#'
+#' Convert a factor into a dictionary where each element corresponds to
+#' one of the factor levels. The list names are the factor levels, and
+#' each element contains the corresponding level as a character string.
+#'
+#' @param factor A factor vector 
+#' @return A dictionary (named list) containing the factor levels as character 
+#' strings. The names of the list correspond to the factor levels.
+#' @examples
+#' example <- factor(letters[1:5])
+#' factor_to_dict(example)
+#' @export
+
+factor_to_dict <- function(factor) {
+    dict <- vector(mode = "list", length = length(levels(factor)))
+    names(dict) <- levels(factor)
+    elements <- unique(factor)[seq_along(levels(factor))]
+    for(level in seq_along(dict)) {
+        dict[[level]] <- as.character(elements[level]) # dict[[level]] <- as.numeric(elements[level])?
+    }
+    return(dict)
+}
+
+
+#' dict_to_legend
+#'
+#' Convert a dictionary (named list) into a character vector suitable
+#' for use as a legend. Each element combines the dictionary name and
+#' its corresponding value, separated by a colon.
+#'
+#' @param dict A dictionary containing the keys and their corresponding values.
+#' @return A character vector where each element represents a dictionary
+#' entry in the format "name: value".
+#' @examples
+#' dict <- list(a = "a", b = "b", c = "c")
+#' dict_to_legend(dict)
+#' @export
+
+dict_to_legend <- function(dict) {
+    legend <- vector(mode = "character", length = length(dict))
+    for(i in seq_along(dict)) {
+        legend[i] <- paste(names(dict[i]), dict[i], sep = ": ")
+    }
+    return(legend)
+}
+
