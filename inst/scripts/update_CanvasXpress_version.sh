@@ -24,5 +24,4 @@ rm $js_path
 git add $js_path.gz
 git add $css_path
 git commit -m "Updated to CanvasXpress version $version"
-git push origin devel
 
