@@ -57,3 +57,7 @@
 
 * New: created defactor\_df function, converts a factor data frame to a data frame of plain values.
 
+# htmlreportR 2.0.6
+
+* New: created rownames\_to\_col and header\_to\_row functions, they perform the inverse operation of row\_to\_header and col\_to\_rownames.
+* Update: Updated CanvasXpress version to 76.9

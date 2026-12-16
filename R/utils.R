@@ -242,6 +242,24 @@ row_to_header <- function(data_frame, row = 1) {
     return(data_frame)
 }
 
+#' header_to_row
+#'
+#' turns colnames of a data frame into a new row
+#'
+#' @param data_frame Data frame to manipulate.
+#' @param name A string (optional). Name for new row.
+#' @returns The modified data frame.
+#' @examples
+#' header_to_row(tail(mtcars), "example")
+#' @export
+
+header_to_row <- function(data_frame, name = NULL) {
+    res <- rbind(colnames(data_frame), data_frame)
+    colnames(res) <- NULL
+    if(!is.null(name)) rownames(res)[1] <- name
+    return(res)
+}
+
 #' col_to_rownames
 #'
 #' turns a column of the input data frame and turns it into its rownames, and
@@ -258,6 +276,24 @@ col_to_rownames <- function(data_frame, col = 1) {
     rownames(data_frame) <- data_frame[, col]
     data_frame <- data_frame[, -col, drop = FALSE]
     return(data_frame)
+}
+
+#' rownames_to_col
+#'
+#' turns rownames of a data frame into a new column
+#'
+#' @param data_frame Data frame to manipulate.
+#' @param name A string (optional). Name for new column.
+#' @returns The modified data frame.
+#' @examples
+#' rownames_to_col(tail(mtcars), name = "example")
+#' @export
+
+rownames_to_col <- function(data_frame, name = NULL) {
+    res <- cbind(rownames(data_frame), data_frame)
+    rownames(res) <- NULL
+    if(!is.null(name)) colnames(res)[1] <- name
+    return(res)
 }
 
 #' @noRd
